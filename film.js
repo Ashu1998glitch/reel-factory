@@ -10,7 +10,9 @@
 
   const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
-  const money = (v) => '$' + Data.number(Math.round(v), { sep: ',' });
+  const money = (v) => (S.COUNT ? Data.number(Math.round(v), { sep: ',' }) + ' ' + EP.unit : '$' + Data.number(Math.round(v), { sep: ',' }));
+  const marcoAmount = (v) => (S.COUNT ? Data.number(Math.round(v), { sep: ',' }) + ' ' + EP.marcoUnit : '$' + Data.number(Math.round(v), { sep: ',' }));
+  const fitSize = (ctx, str, size, maxW, fam = 'Bungee', weight = 400) => { const w = G.measure(ctx, str, size, fam, weight); return w > maxW ? size * maxW / w : size; };
   const vgrad = (ctx, y0, y1, stops) => { const g = ctx.createLinearGradient(0, y0, 0, y1); stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c)); return g; };
   const glow = (ctx, x, y, r, color) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); };
 
@@ -121,6 +123,21 @@
         G.rrect(ctx, -40, -100, 80, 110, 24, o('#1E2230'));
         G.ellipse(ctx, 0, -62, 16, 16, o('#E84B4B', { lw: 3 })); G.rrect(ctx, -14, -30, 28, 14, 4, o('#9AA6C2', { lw: 3 }));
         G.ellipse(ctx, 0, -112, 14, 14, o(null, { stroke: '#C9CED6', lw: 6 })); break;
+      case 'book':
+        G.rrect(ctx, -50, -96, 100, 96, 6, o('#2D5BB5', { hatch: { color: 'rgba(0,0,0,0.15)', gap: 8 } }));
+        G.rrect(ctx, -40, -84, 80, 14, 3, o('#F2C14E', { lw: 3 })); G.line(ctx, [[-44, -8], [44, -8]], { color: '#F4EDE0', lw: 6, seed: seed++ }); break;
+      case 'dumbbell':
+        G.rrect(ctx, -60, -34, 120, 14, 6, o('#9AA6C2', { lw: 4 }));
+        G.rrect(ctx, -76, -58, 26, 62, 6, o('#2F3540')); G.rrect(ctx, 50, -58, 26, 62, 6, o('#2F3540')); break;
+      case 'bubble':
+        G.rrect(ctx, -64, -110, 128, 80, 24, o('#FFFFFF'));
+        G.poly(ctx, [[-20, -32], [-36, 0], [6, -32]], o('#FFFFFF', { lw: 4 }));
+        G.text(ctx, 'Hola!', 0, -58, { size: 34, fam: 'Bungee', weight: 400, color: '#2D5BB5', align: 'center', boil: 0.3 }); break;
+      case 'water':
+        G.rrect(ctx, -26, -120, 52, 124, 16, o('#9FD3FF', { alpha: 0.95 }));
+        G.rrect(ctx, -16, -140, 32, 22, 5, o('#2D5BB5', { lw: 4 })); G.rrect(ctx, -20, -70, 40, 30, 4, o('#FFFFFF', { lw: 3 })); break;
+      case 'bed':
+        G.rrect(ctx, -80, -50, 160, 50, 8, o('#6E7FC2')); G.rrect(ctx, -76, -78, 50, 30, 10, o('#FFFFFF', { lw: 4 })); G.rrect(ctx, -84, -96, 12, 96, 4, o('#5E3B22', { lw: 4 })); break;
       default: // coffee
         G.poly(ctx, [[-30, -70], [30, -70], [22, 12], [-22, 12]], o('#F3EBDD'));
         G.rrect(ctx, -34, -84, 68, 16, 5, o('#5B3A22', { lw: 4 }));
@@ -162,7 +179,7 @@
     // menu board
     G.rrect(ctx, 540, 280, 440, 330, 12, { fill: '#232A2A', lw: 8, seed: 313 });
     G.decor(() => { G.text(ctx, EP.shop.title, 760, 350, { size: 46, fam: 'Bungee', weight: 400, color: '#F6E6C8', align: 'center' }); EP.shop.items.slice(0, 3).forEach((it, i) => G.text(ctx, it, 580, 430 + i * 64, { size: 40, fam: 'Caveat', color: '#F6E6C8' })); });
-    G.text(ctx, L.PRICE, 930, 560, { size: 54, fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'right' });
+    G.text(ctx, L.PRICE, 930, 560, { size: fitSize(ctx, L.PRICE, 54, 150), fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'right' });
     // hanging lamps
     for (const x of [300, 780]) { G.line(ctx, [[x, 0], [x, 160]], { lw: 4, seed: 314 + x, color: '#2A1A10' }); glow(ctx, x, 200, 260, 'rgba(255,210,140,0.45)'); G.poly(ctx, [[x - 60, 200], [x - 30, 150], [x + 30, 150], [x + 60, 200]], { fill: '#2F4F45', lw: 5, seed: 316 + x }); }
     // counter
@@ -188,7 +205,7 @@
     G.rrect(ctx, x - 110, y - 40 + open * 26, 220, 40, 6, { fill: '#7A7F8A', lw: 5, seed: 340 }); // drawer
     G.rrect(ctx, x - 120, y - 170, 240, 140, 14, { fill: '#2F3540', lw: 6, seed: 341 });
     G.rrect(ctx, x - 80, y - 150, 160, 60, 8, { fill: t >= ev.pay ? '#8CF0B0' : '#3E6E58', lw: 4, seed: 342 });
-    G.text(ctx, t >= ev.pay ? L.PRICE : '$0', x, y - 104, { size: 38, fam: 'Bungee', weight: 400, color: '#10241A', align: 'center', boil: 0.2 });
+    G.text(ctx, t >= ev.pay ? L.PRICE : (S.COUNT ? '0' : '$0'), x, y - 104, { size: fitSize(ctx, t >= ev.pay ? L.PRICE : '$0', 38, 150), fam: 'Bungee', weight: 400, color: '#10241A', align: 'center', boil: 0.2 });
     if (t >= ev.pay && t < ev.pay + 0.8) { ctx.save(); ctx.globalAlpha = 1 - (t - ev.pay) / 0.8; G.text(ctx, '-' + L.PRICE, x + 40, y - 200 - 120 * (t - ev.pay), { size: 64 + 20 * pop, fam: 'Bungee', weight: 400, color: '#FF6B5A', stroke: '#2A0A0A', strokeW: 6, align: 'center' }); ctx.restore(); }
   }
   function bedroom(ctx, t, y0 = 0, h = H) {
@@ -215,7 +232,7 @@
     G.poly(ctx, [[840, 960], [880, 900], [930, 930], [900, 990]], { fill: '#F2C14E', lw: 5, seed: 358 });
     ctx.fillStyle = vgrad(ctx, 1480, H, ['#5E4A6E', '#2E2440']); ctx.fillRect(0, 1480, W, H - 1480);
   }
-  function jar(ctx, t, x, y, w, h, fill, label = 'FUTURE') {
+  function jar(ctx, t, x, y, w, h, fill, label = EP.jarLabel || 'FUTURE') {
     G.rrect(ctx, x - w / 2, y - h, w, h, w * 0.16, { fill: 'rgba(170,210,235,0.28)', lw: 5, seed: 80, stroke: '#CFE6F5' });
     const ch = (h - 24) * clamp(fill);
     if (ch > 1) {
@@ -223,6 +240,7 @@
       const cw = w / 7.5;
       for (let r = 0; r * cw * 0.62 < ch + 20; r++) for (let c = 0; c < 8; c++) {
         const cx = x - w / 2 + cw * 0.8 + c * cw + (r % 2) * cw * 0.5, cy = y - 16 - r * cw * 0.62;
+        if (EP.lucaItem) { if (c < 4 && r % 2 === 0) item(ctx, t, EP.lucaItem, x - w / 2 + w * 0.17 + c * w * 0.22, cy + cw * 0.3, w / 520, 700 + r * 8 + c, false); continue; }
         ctx.fillStyle = (r + c) % 3 ? '#E9B949' : '#F6D77A'; ctx.strokeStyle = '#8A5A10'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.ellipse(cx, cy, cw * 0.5, cw * 0.28, 0, 0, 6.283); ctx.fill(); ctx.stroke();
       }
@@ -237,7 +255,9 @@
     const a = (t - (tLand - dur)) / dur;
     if (a < 0 || a >= 1) return;
     const px = lerp(from[0], to[0], a), py = lerp(from[1], to[1], a) - 170 * 4 * a * (1 - a);
-    ctx.save(); ctx.translate(px, py); ctx.scale(Math.cos(a * 12), 1); G.ellipse(ctx, 0, 0, r, r, { fill: '#F2C14E', lw: 4, seed: 90 }); ctx.restore();
+    ctx.save(); ctx.translate(px, py);
+    if (EP.lucaItem) { ctx.rotate(a * 6); item(ctx, t, EP.lucaItem, 0, r, r / 45, 90, false); } else { ctx.scale(Math.cos(a * 12), 1); G.ellipse(ctx, 0, 0, r, r, { fill: '#F2C14E', lw: 4, seed: 90 }); }
+    ctx.restore();
   }
   function pill(ctx, x, y, text, { size = 44, bg = '#14141A', fg = '#fff', alpha = 1 } = {}) {
     const w = G.measure(ctx, text, size, FONT, 800) + size * 0.9;
@@ -263,7 +283,7 @@
       const sq = after ? Math.max(0, U.springKick(t, ev.bigNumber, 4, 6)) : 0;
       ctx.save(); ctx.translate(330, y); ctx.scale(1 + sq * 0.12, 1 - sq * 0.1);
       G.rrect(ctx, -230, -95, 460, 150, 20, { fill: '#164F4A', lw: 7, seed: 360, hatch: { color: 'rgba(0,0,0,0.2)', gap: 8 } });
-      ctx.save(); ctx.shadowColor = '#FFD877'; ctx.shadowBlur = 30; G.text(ctx, L.Y30, 0, 18, { size: 96, fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'center', stroke: '#5A3A10', strokeW: 6, boil: 0.3 }); ctx.restore();
+      ctx.save(); ctx.shadowColor = '#FFD877'; ctx.shadowBlur = 30; G.text(ctx, L.Y30, 0, 18, { size: fitSize(ctx, L.Y30, 96, 420), fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'center', stroke: '#5A3A10', strokeW: 6, boil: 0.3 }); ctx.restore();
       ctx.restore();
       if (after) G.text(ctx, '?', 840, 880, { size: 140, fam: 'Bungee', weight: 400, color: '#fff', stroke: '#111', strokeW: 10, align: 'center', alpha: clamp((t - ev.bigNumber - 0.2) / 0.2) });
     }
@@ -323,7 +343,7 @@
       item(ctx, t, EP.item, 0, 0, 1, 380 + i * 10, false);
       ctx.restore();
     }
-    pill(ctx, 760, 1080, 'Spent: ' + money(S.paid(Math.min(yrs, 20))), { size: 48, bg: '#5A1E1E', fg: '#FFD0C8' });
+    pill(ctx, 760, 1080, (S.COUNT ? EP.marcoLabel : 'Spent') + ': ' + marcoAmount(S.paid(Math.min(yrs, 20))), { size: 48, bg: '#5A1E1E', fg: '#FFD0C8' });
     G.decor(() => pill(ctx, 270, 1080, 'MARCO', { size: 40, bg: MARCO.body }));
     if (laughing) G.bubble(ctx, EP.lines.m1, 470, 1250, 330, 1180, t, ev.laugh, ev.breath - 0.2, { size: 50 });
     ctx.restore();
@@ -364,11 +384,11 @@
     const land = t >= ev.y30 ? Math.max(0, U.springKick(t, ev.y30, 5, 6)) : 0;
     ctx.save(); ctx.translate(CAP_X, 520); ctx.scale(1 + land * 0.1, 1 + land * 0.1);
     G.rrect(ctx, -330, -120, 660, 200, 24, { fill: '#164F4A', lw: 8, seed: 420, hatch: { color: 'rgba(0,0,0,0.2)', gap: 8 } });
-    ctx.save(); ctx.shadowColor = '#FFD877'; ctx.shadowBlur = 40; G.text(ctx, t >= ev.y30 ? L.Y30 : money(v), 0, 30, { size: 112, fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'center', stroke: '#5A3A10', strokeW: 7, boil: 0.3 }); ctx.restore();
+    ctx.save(); ctx.shadowColor = '#FFD877'; ctx.shadowBlur = 40; G.text(ctx, t >= ev.y30 ? L.Y30 : money(v), 0, 30, { size: fitSize(ctx, t >= ev.y30 ? L.Y30 : money(v), 112, 600), fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'center', stroke: '#5A3A10', strokeW: 7, boil: 0.3 }); ctx.restore();
     G.decor(() => G.text(ctx, 'LUCA · YEAR 30', 0, -150, { size: 40, fam: 'Bungee', weight: 400, color: '#fff', stroke: '#111', strokeW: 6, align: 'center' }));
     ctx.restore();
     // split: what he paid vs what time made
-    if (t >= ev.split - 0.05) {
+    if (!S.COUNT && t >= ev.split - 0.05) {
       const u = ease.outCubic(clamp((t - ev.split) / 0.5)), tu = ease.outCubic(clamp((t - ev.split - 0.7) / 0.7));
       const x0 = CAP_X - 330, w = 660, y = 700, h = 60, kp = S.paid(30) / S.fv(30);
       G.rrect(ctx, x0, y, w, h, 14, { fill: '#1A2340', lw: 5, seed: 421 });
@@ -387,8 +407,9 @@
       if (a < 0 || a > 3) continue;
       const px = U.hash(i, 2) * W, py = -80 + a * (600 + U.hash(i, 3) * 500);
       if (py > H) continue;
-      ctx.save(); ctx.translate(px, py); ctx.rotate(a * 5 + i); ctx.scale(Math.cos(a * 9 + i), 1);
-      G.ellipse(ctx, 0, 0, 20, 20, { fill: i % 3 ? '#F2C14E' : '#FFE08A', lw: 3.5, seed: 200 + i });
+      ctx.save(); ctx.translate(px, py); ctx.rotate(a * 5 + i);
+      if (EP.lucaItem) item(ctx, t, EP.lucaItem, 0, 20, 0.45, 200 + i, false);
+      else { ctx.scale(Math.cos(a * 9 + i), 1); G.ellipse(ctx, 0, 0, 20, 20, { fill: i % 3 ? '#F2C14E' : '#FFE08A', lw: 3.5, seed: 200 + i }); }
       ctx.restore();
     }
   }
@@ -438,7 +459,7 @@
     draw(ctx, t) {
       film(ctx, t);
       captions(ctx, t);
-      if (t >= shot.years) G.text(ctx, 'Hypothetical example: ' + L.MONTHLY + '/month at ' + Math.round(EP.rate * 100) + '% a year. Not financial advice.', CAP_X, S.SAFE.y + S.SAFE.h - 4, { size: 22, fam: FONT, weight: 700, color: 'rgba(255,255,255,0.92)', align: 'center', stroke: 'rgba(0,0,0,0.75)', strokeW: 5, boil: 0 });
+      if (t >= shot.years) G.text(ctx, S.COUNT ? EP.footnote : 'Hypothetical example: ' + L.MONTHLY + '/month at ' + Math.round(EP.rate * 100) + '% a year. Not financial advice.', CAP_X, S.SAFE.y + S.SAFE.h - 4, { size: 22, fam: FONT, weight: 700, color: 'rgba(255,255,255,0.92)', align: 'center', stroke: 'rgba(0,0,0,0.75)', strokeW: 5, boil: 0 });
     },
     post: { paper: 0.15, vignette: 0.32, grain: 0.05 },
   });

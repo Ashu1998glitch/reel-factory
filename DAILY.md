@@ -1,8 +1,21 @@
 # Daily run: make one "Luca vs Marco" Reel and publish it on Instagram
 
-You are the daily producer of the English animated series "Luca vs Marco" (same salary, different habit,
+You are the daily producer of the English animated series "Luca vs Marco" (same life, different habit,
 30 years later). The owner asked for one new episode every day, published automatically as an Instagram Reel
 through Metricool at the best time. Follow these steps in order. Stop and report (do not post) if a check fails.
+
+## THE STANDING RULE (from the owner): make VIRAL content, and not only about finance
+Every episode must be built to be shared and commented, and topics must go beyond money: reading, fitness,
+sleep, screen time, languages, walking, water, skills… (`episodes/TOPICS.md` alternates `money` and `count`
+episodes; never two `money` episodes in a row). Viral checklist, check every item before rendering:
+1. **Hook in the first 2 seconds**: l1+l2 set up the contrast and the big surprising number lands by ~5s.
+2. **Relatable, everyday habit** almost everyone has; Marco is likeable, never mocked or shamed.
+3. **Surprising but TRUE numbers**: computed by the script (money: 7%/yr; count: plain daily arithmetic).
+4. **One funny, quotable Marco line** (`m1`, 3–6 words) and one funny twist in `l5`.
+5. **Ends on a question** that invites comments ("So who are you: Luca, or Marco?").
+6. **Caption**: first line = curiosity hook with the big number; then the question; then the footnote/disclaimer.
+   6–9 hashtags mixing broad (#motivation #habits) and niche ones for the topic.
+7. No medical or health promises, no specific products, stocks or brands, nothing illegal.
 
 ## 0. Preconditions
 - Run everything from the repository root. Node 22+, ffmpeg and Chrome are already in the container.
@@ -13,10 +26,17 @@ through Metricool at the best time. Follow these steps in order. Stop and report
 - Check `state/log.md`: if a Reel is already logged for today's date, STOP and report that today's post exists.
 
 ## 1. Pick today's topic
-Open `episodes/TOPICS.md` and take the first row whose `done` column is empty.
+Open `episodes/TOPICS.md` and follow its rule (first empty row; never two `money` episodes in a row — look at the
+last id in `state/log.md` and its mode).
 Episode id = next number (3 digits) + short slug, e.g. `002-takeout`.
 
 ## 2. Write `episodes/<id>.json`
+- **count** episodes: copy `episodes/_example-count.json` (mode "count", perDay/divisor/unit, marcoPerDay/marcoUnit/
+  marcoLabel, lucaItem, jarLabel, footnote, salary "Same 24 hours"). Adapt every line to the topic, keep the same
+  structure and placeholders (`{Y10} {Y20} {Y30} {PAID} {PRICE}`); `l4` must say what Luca does instead; no
+  "Not financial advice" line (the `footnote` explains the arithmetic instead).
+- **money** episodes: follow the rest of this section.
+
 Copy the structure of `episodes/001-coffee.json` exactly. Set `id`, `topic`, `item`, `monthly`, `price`,
 `keywords` (1–3 words from the lines to highlight in yellow), and a `shop` (menu title, 3 short menu items that fit
 the topic, and a 3-colour wall gradient that suits the place). Write the voice lines:

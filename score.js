@@ -17,15 +17,16 @@
   const { T, BEAT } = clock;
   const DURATION = 37.5;
 
-  const fv = (y) => { const r = EP.rate / 12, n = y * 12; return EP.monthly * ((1 + r) ** n - 1) / r; };
-  const paid = (y) => EP.monthly * 12 * y;
+  const COUNT = EP.mode === 'count'; // 'money' (default): monthly amount compounding at EP.rate; 'count': books, hours, km… adding up daily
+  const fv = COUNT ? (y) => (EP.perDay * 365 * y) / (EP.divisor || 1) : (y) => { const r = EP.rate / 12, n = y * 12; return EP.monthly * ((1 + r) ** n - 1) / r; };
+  const paid = COUNT ? (y) => (EP.marcoPerDay * 365 * y) / (EP.marcoDivisor || 1) : (y) => EP.monthly * 12 * y;
 
   const VO_AT = { l1: 0.1, l2: T(1, 3), l3: T(3, 2) + 0.1, l4: T(5, 2) + 0.1, l5: T(7) + 0.1, l6: T(10), m1: T(11) + 0.1, l7: T(12) + 0.2, l8: T(13) + 0.5, l9: T(15, 3) + 0.1 };
   const VOICE = { m1: 'marco' };
   const wt = (k, i) => VO_AT[k] + VOD[k].words[i].t;
   // find the word that carries a value (e.g. "$183,000") — falls back to a fixed index
   const find = (k, re, fb) => { const ws = VOD[k].words; let i = ws.findIndex((w) => re.test(w.w)); if (i < 0) i = Math.min(fb, ws.length - 1); return wt(k, i); };
-  const esc = (x) => x.replace(/[$.,]/g, (c) => '\\' + c);
+  const esc = (x) => x.split(' ')[0].replace(/[$.,]/g, (c) => '\\' + c);
 
   const shot = { duo: 0, cafe: T(3, 2), home: T(5, 2), years: T(7), breath: T(12), payoff: T(13), end: T(15, 3) };
   const ev = {
@@ -105,7 +106,7 @@
     split: ev.split, end: shot.end, question: ev.question,
   };
 
-  const SCORE = { EP, FPS, FORMAT, W, H, SAFE, WIDE, DURATION, clock, T, BEAT, m, chords, chordAt, shot, ev, coins, cups, vo, words, subtitles, musicbox, lead, burst, STARS, markers, fv, paid, yearsAt, lucaYears,
+  const SCORE = { EP, COUNT, FPS, FORMAT, W, H, SAFE, WIDE, DURATION, clock, T, BEAT, m, chords, chordAt, shot, ev, coins, cups, vo, words, subtitles, musicbox, lead, burst, STARS, markers, fv, paid, yearsAt, lucaYears,
     S: { hook: [0, shot.cafe], cafe: [shot.cafe, shot.years], years: [shot.years, ev.breath], breath: [ev.breath, ev.drop], payoff: [ev.drop, shot.end], end: [shot.end, DURATION] } };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();
