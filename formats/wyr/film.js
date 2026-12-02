@@ -243,7 +243,7 @@
     G.ellipse(ctx, 0, 0, 92, 92, { fill: counting ? '#FFD45A' : '#14141A', lw: 8, seed: 520 });
     G.text(ctx, counting ? String(4 - ci) : 'OR', 0, counting ? 34 : 22, { size: counting ? 100 : 64, fam: 'Bungee', weight: 400, color: counting ? '#14141A' : '#FFFFFF', align: 'center', boil: 0.2 });
     ctx.restore();
-    if (t >= r.reveal - 0.02 && t < r.reveal + 0.12) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(0, 0, W, H); }
+    if (t >= r.reveal) { const f = 0.8 * Math.exp(-(t - r.reveal) * 12); if (f > 0.01) { ctx.fillStyle = `rgba(255,255,255,${f})`; ctx.fillRect(0, 0, W, H); } }
   }
   function titleShot(ctx, t, s) {
     panelBg(ctx, t, 0, 960, A_COL, 10); panelBg(ctx, t, 960, 960, B_COL, 20);
