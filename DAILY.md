@@ -10,6 +10,8 @@ through Metricool at the best time. Follow these steps in order. Stop and report
   If its `networksData` has no Instagram account, STOP: report "Instagram is not connected to Metricool" and do nothing else.
 - ElevenLabs and Netlify credentials are injected by the environment proxy; never ask for keys.
 
+- Check `state/log.md`: if a Reel is already logged for today's date, STOP and report that today's post exists.
+
 ## 1. Pick today's topic
 Open `episodes/TOPICS.md` and take the first row whose `done` column is empty.
 Episode id = next number (3 digits) + short slug, e.g. `002-takeout`.
@@ -49,7 +51,9 @@ tools/make_reel.sh episodes/<id>.json      # ~6-8 min: run it in the background 
    - `media: [REEL_URL]`, `videoCoverMilliseconds: 5200` (the gold-number hook frame)
    - `instagramData: {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`
    - `publicationDate: {"dateTime":"YYYY-MM-DDTHH:mm:ss","timezone":"Europe/Rome"}`
-3. Keep the returned `plannerUrl`.
+3. Keep the returned `plannerUrl`. Metricool copies the video to its own storage when scheduling.
+   If it answers that the media URL is not public, run `python3 tools/publish_netlify.py out/<id>.mp4 reels/<id>.mp4`
+   again (it switches the site's login protection off) and retry once.
 
 ## 5. Record and push
 - Mark the topic done in `episodes/TOPICS.md` (put the id in the `done` column).

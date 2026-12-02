@@ -7,7 +7,7 @@ drawn items in film.js: coffee, takeout, pizza, phone, sneakers, drink, subscrip
 | # | topic (what Marco does) | item | monthly | price shown | done |
 |---|---|---|---|---|---|
 | 1 | coffee out every morning | coffee | 150 | $5 | 001-coffee |
-| 2 | food delivery 3x a week | takeout | 300 | $25 | |
+| 2 | food delivery 3x a week | takeout | 300 | $25 | 002-takeout |
 | 3 | a new phone every year instead of every 3 | phone | 70 | $70 | |
 | 4 | five streaming subscriptions | subscription | 60 | $60 | |
 | 5 | lunch out every workday | burger | 220 | $11 | |

@@ -34,6 +34,8 @@ def main():
     if not st.get('site_id'):
         site = call('POST', '/sites', {'name': 'lucavsmarco-reels-' + hashlib.sha1(str(time.time()).encode()).hexdigest()[:6]})
         st = {'site_id': site['id'], 'url': site['ssl_url'] or site['url'], 'files': {}}
+    # the reels must be publicly downloadable (Metricool fetches them): keep Netlify's team login protection off
+    call('PATCH', f"/sites/{st['site_id']}", {'sso_login': False})
     blob = open(src, 'rb').read()
     sha = hashlib.sha1(blob).hexdigest()
     files = st.get('files', {})
