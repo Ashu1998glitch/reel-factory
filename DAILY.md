@@ -25,7 +25,26 @@ episodes; never two `money` episodes in a row). Viral checklist, check every ite
 
 - Check `state/log.md`: if a Reel is already logged for today's date, STOP and report that today's post exists.
 
-## 1. Pick today's topic
+## FORMATS (the owner wants general viral themes too, not only Luca vs Marco)
+The channel rotates two formats. Look at the last entry in `state/log.md`:
+- if the last one was a **Luca vs Marco** episode → today make a **Would You Rather?** episode (section W below);
+- otherwise → today make a **Luca vs Marco** episode (steps 1–3 below).
+Both are published the same way (steps 4–6).
+
+### W. Would You Rather? (general themes)
+1. Read `formats/wyr/THEMES.md`, take the first theme not done. Id = `wyr-NNN-<slug>` (next number).
+2. Write `formats/wyr/episodes/<id>.json` like `formats/wyr/episodes/wyr-001-superpowers.json`: `theme`,
+   3 `rounds` (`a`, `b`, `luca` alternating "A"/"B"), `caption` (hook line + "Comment A or B for all three 👇"),
+   `hashtags` (6–9: #wouldyourather #thisorthat + theme tags). Follow the rules at the top of THEMES.md.
+3. Render: `formats/wyr/tools/make_wyr.sh formats/wyr/episodes/<id>.json` (background, ~6 min). If it prints
+   `TOO LONG`, shorten those options and re-voice only them (`python3 formats/wyr/tools/build_wyr.py <cfg> --only r2`),
+   then `SKIP_TTS=1 formats/wyr/tools/make_wyr.sh <cfg>`.
+4. Look at stills: `cd formats/wyr && node engine/render.js stills @round1+2 @reveal1+0.3 @round3+2 @outro+1.6`.
+   The video is `formats/wyr/out/<id>.mp4`; it prints `REEL_URL=...`.
+5. Publish (step 4, with `videoCoverMilliseconds: 600` — the title card) and record (step 5: mark the theme done in
+   THEMES.md; log line with Y30 column = the theme). Then report.
+
+## 1. Pick today's topic (Luca vs Marco)
 Open `episodes/TOPICS.md` and follow its rule (first empty row; never two `money` episodes in a row — look at the
 last id in `state/log.md` and its mode).
 Episode id = next number (3 digits) + short slug, e.g. `002-takeout`.
@@ -68,7 +87,7 @@ tools/make_reel.sh episodes/<id>.json      # ~6-8 min: run it in the background 
 2. `createScheduledPost` with blogId 8509670 and info:
    - `providers: [{"network":"instagram"}]`, `autoPublish: true`, `draft: false`
    - `text`: the caption with placeholders filled (use the labels printed by build_episode.py) + a blank line + hashtags
-   - `media: [REEL_URL]`, `videoCoverMilliseconds: 5200` (the gold-number hook frame)
+   - `media: [REEL_URL]`, `videoCoverMilliseconds: 5200` for Luca vs Marco (the gold-number hook frame), 600 for Would You Rather
    - `instagramData: {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`
    - `publicationDate: {"dateTime":"YYYY-MM-DDTHH:mm:ss","timezone":"Europe/Rome"}`
 3. Keep the returned `plannerUrl`. Metricool copies the video to its own storage when scheduling.

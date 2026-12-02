@@ -1,3 +1,6 @@
 out/
 node_modules/
 assets/vo/
+formats/*/out/
+formats/*/assets/vo/
+__pycache__/
