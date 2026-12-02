@@ -1,0 +1,24 @@
+{
+  "id": "002-takeout",
+  "topic": "food delivery 3x a week",
+  "item": "takeout",
+  "monthly": 300,
+  "price": "$25",
+  "salary": "$3,000/month",
+  "keywords": ["delivery", "receipts", "bags"],
+  "shop": { "title": "TONIGHT", "items": ["Noodles", "Tacos", "Sushi"], "wall": ["#3A1E3F", "#8E3B5A", "#E8835A"] },
+  "lines": {
+    "l1": "Luca and Marco. Same age. Same salary.",
+    "l2": "But only one will end up with {Y30} more.",
+    "l3": "Three nights a week, Marco orders delivery. {PRICE} a pop.",
+    "l4": "Luca? He invests that money instead.",
+    "l5": "Ten years later, Luca has {Y10}. Marco? A drawer full of soy sauce.",
+    "l6": "Twenty years: {Y20}.",
+    "m1": "Relax, I deserve it!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. And he only put in {PAID}.",
+    "l9": "Same salary. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "Same salary. Same age. Three delivery nights a week. 30 years later the gap is {Y30}. 🥡➡️📈\n\nWho are you: Luca or Marco? 👇\n\nHypothetical example: {MONTHLY}/month invested at 7% a year for 30 years. Not financial advice.",
+  "hashtags": "#personalfinance #investing #compoundinterest #moneytips #financialfreedom #savingmoney #budgeting #animation"
+}

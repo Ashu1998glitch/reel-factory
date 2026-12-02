@@ -1,0 +1,24 @@
+{
+  "id": "001-coffee",
+  "topic": "Daily coffee out",
+  "item": "coffee",
+  "monthly": 150,
+  "price": "$5",
+  "salary": "$3,000/month",
+  "keywords": ["coffee", "receipts"],
+  "shop": { "title": "MENU", "items": ["Latte", "Muffin", "Breakfast"], "wall": ["#6B3E2A", "#C98A56", "#E9C08A"] },
+  "lines": {
+    "l1": "Luca and Marco. Same age. Same salary.",
+    "l2": "But only one will end up with {Y30} more.",
+    "l3": "Every morning, Marco spends {PRICE} on coffee.",
+    "l4": "Luca? He invests those {PRICE} instead.",
+    "l5": "Ten years later, Luca has {Y10}. Marco? A collection of receipts.",
+    "l6": "Twenty years: {Y20}.",
+    "m1": "Come on, it's just a coffee!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. And he only put in {PAID}.",
+    "l9": "Same salary. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "Same salary. Same age. One tiny daily habit. 30 years later the gap is {Y30}. ☕️➡️📈\n\nWho are you: Luca or Marco? 👇\n\nHypothetical example: {MONTHLY}/month invested at 7% a year for 30 years. Not financial advice.",
+  "hashtags": "#personalfinance #investing #compoundinterest #moneytips #financialfreedom #savingmoney #wealthbuilding #animation"
+}
