@@ -1,0 +1,49 @@
+{
+  "id": "003-reading",
+  "topic": "reads 20 pages a day / scrolls 2 hours a day",
+  "mode": "count",
+  "item": "phone",
+  "lucaItem": "book",
+  "jarLabel": "BOOKS",
+  "perDay": 20,
+  "divisor": 300,
+  "unit": "books",
+  "marcoPerDay": 2,
+  "marcoUnit": "hours",
+  "marcoLabel": "Scrolled",
+  "price": "20 pages",
+  "salary": "Same 24 hours",
+  "keywords": [
+    "books",
+    "scrolling",
+    "pages"
+  ],
+  "footnote": "Illustrative: 20 pages a day, 300 pages per book.",
+  "shop": {
+    "title": "FEED",
+    "items": [
+      "Reels",
+      "Memes",
+      "Drama"
+    ],
+    "wall": [
+      "#1E2238",
+      "#3B3F8F",
+      "#7A5CC2"
+    ]
+  },
+  "lines": {
+    "l1": "Luca and Marco. Same age. Same 24 hours.",
+    "l2": "But in 30 years, only one will have read {Y30}.",
+    "l3": "Every night, Marco scrolls for two hours.",
+    "l4": "Luca? He reads {PRICE} instead.",
+    "l5": "Ten years later, Luca has read {Y10}. Marco? He knows every dance trend.",
+    "l6": "Year twenty: {Y20}.",
+    "m1": "Bro, just one more video!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. Marco? {PAID} of scrolling.",
+    "l9": "Same 24 hours. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "20 pages a night vs 2 hours of scrolling. 30 years later: {Y30} vs {PAID} on the feed. 📚📱\n\nSame 24 hours. Who are you: Luca or Marco? 👇\n\nIllustrative: 20 pages a day, 300 pages per book.",
+  "hashtags": "#selfimprovement #reading #habits #productivity #booktok #screentime #motivation #animation"
+}
