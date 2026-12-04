@@ -99,7 +99,7 @@ def main():
     data = {key: words_of(f'{out}/{key}.json') for key in lines}
     bad = [(key, round(d['dur'], 2), SLOTS[key]) for key, d in data.items() if d['dur'] > SLOTS[key]]
     episode = {k2: ep[k2] for k2 in ('mode', 'perDay', 'divisor', 'unit', 'marcoPerDay', 'marcoDivisor', 'marcoUnit', 'marcoLabel',
-                                     'lucaItem', 'jarLabel', 'footnote') if k2 in ep}
+                                     'lucaItem', 'jarLabel', 'footnote', 'marcoPrice') if k2 in ep}
     episode.update({'id': ep['id'], 'item': ep['item'], 'monthly': ep.get('monthly', 0), 'rate': ep.get('rate', 0.07), 'salary': ep['salary'],
                     'shop': ep['shop'], 'keywords': ep.get('keywords', []), 'labels': L, 'lines': lines})
     if 'footnote' in episode: episode['footnote'] = episode['footnote'].format(**L)

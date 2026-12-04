@@ -4,3 +4,4 @@
 |---|---|---|---|---|---|
 | 2026-12-02 | 002-takeout | $366,000 | 2026-12-02 18:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/002-takeout.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=5489665509973379477 |
 | 2026-12-03 | wyr-001-superpowers | Superpowers | 2026-12-03 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/wyr-001-superpowers.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=8747938302857989940 |
+| 2026-12-04 | 003-reading | 730 books | 2026-12-04 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/003-reading.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=8833123879954761241 |

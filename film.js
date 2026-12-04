@@ -3,6 +3,7 @@
   const U = globalThis.U, G = globalThis.G, S = globalThis.SCORE, Studio = globalThis.Studio, Data = globalThis.Data, Shots = globalThis.Shots;
   const { BEAT, ev, shot, clock, EP } = S;
   const L = EP.labels;
+  const MP = EP.marcoPrice || L.PRICE; // what Marco 'pays' in the shop scene
   const { clamp, lerp, ease } = U;
   const W = G.W, H = G.H;
   const CAP_X = S.SAFE.x + S.SAFE.w / 2;
@@ -179,7 +180,7 @@
     // menu board
     G.rrect(ctx, 540, 280, 440, 330, 12, { fill: '#232A2A', lw: 8, seed: 313 });
     G.decor(() => { G.text(ctx, EP.shop.title, 760, 350, { size: 46, fam: 'Bungee', weight: 400, color: '#F6E6C8', align: 'center' }); EP.shop.items.slice(0, 3).forEach((it, i) => G.text(ctx, it, 580, 430 + i * 64, { size: 40, fam: 'Caveat', color: '#F6E6C8' })); });
-    G.text(ctx, L.PRICE, 930, 560, { size: fitSize(ctx, L.PRICE, 54, 150), fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'right' });
+    G.text(ctx, MP, 930, 560, { size: fitSize(ctx, MP, 54, 150), fam: 'Bungee', weight: 400, color: '#F2C14E', align: 'right' });
     // hanging lamps
     for (const x of [300, 780]) { G.line(ctx, [[x, 0], [x, 160]], { lw: 4, seed: 314 + x, color: '#2A1A10' }); glow(ctx, x, 200, 260, 'rgba(255,210,140,0.45)'); G.poly(ctx, [[x - 60, 200], [x - 30, 150], [x + 30, 150], [x + 60, 200]], { fill: '#2F4F45', lw: 5, seed: 316 + x }); }
     // counter
@@ -205,8 +206,8 @@
     G.rrect(ctx, x - 110, y - 40 + open * 26, 220, 40, 6, { fill: '#7A7F8A', lw: 5, seed: 340 }); // drawer
     G.rrect(ctx, x - 120, y - 170, 240, 140, 14, { fill: '#2F3540', lw: 6, seed: 341 });
     G.rrect(ctx, x - 80, y - 150, 160, 60, 8, { fill: t >= ev.pay ? '#8CF0B0' : '#3E6E58', lw: 4, seed: 342 });
-    G.text(ctx, t >= ev.pay ? L.PRICE : (S.COUNT ? '0' : '$0'), x, y - 104, { size: fitSize(ctx, t >= ev.pay ? L.PRICE : '$0', 38, 150), fam: 'Bungee', weight: 400, color: '#10241A', align: 'center', boil: 0.2 });
-    if (t >= ev.pay && t < ev.pay + 0.8) { ctx.save(); ctx.globalAlpha = 1 - (t - ev.pay) / 0.8; G.text(ctx, '-' + L.PRICE, x + 40, y - 200 - 120 * (t - ev.pay), { size: 64 + 20 * pop, fam: 'Bungee', weight: 400, color: '#FF6B5A', stroke: '#2A0A0A', strokeW: 6, align: 'center' }); ctx.restore(); }
+    G.text(ctx, t >= ev.pay ? MP : (S.COUNT ? '0' : '$0'), x, y - 104, { size: fitSize(ctx, t >= ev.pay ? MP : '$0', 38, 150), fam: 'Bungee', weight: 400, color: '#10241A', align: 'center', boil: 0.2 });
+    if (t >= ev.pay && t < ev.pay + 0.8) { ctx.save(); ctx.globalAlpha = 1 - (t - ev.pay) / 0.8; G.text(ctx, '-' + MP, x + 40, y - 200 - 120 * (t - ev.pay), { size: 64 + 20 * pop, fam: 'Bungee', weight: 400, color: '#FF6B5A', stroke: '#2A0A0A', strokeW: 6, align: 'center' }); ctx.restore(); }
   }
   function bedroom(ctx, t, y0 = 0, h = H) {
     ctx.fillStyle = vgrad(ctx, y0, y0 + h, ['#1C2452', '#2D3E73', '#3B4F8A']); ctx.fillRect(0, y0, W, h);

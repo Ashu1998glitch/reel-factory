@@ -26,7 +26,7 @@ coffee, takeout, pizza, phone, sneakers, drink, subscription, gaming, clothes, b
 ## count episodes (things that add up day by day; plain arithmetic, no growth rate)
 | topic (Luca does / Marco does) | item (Marco) | lucaItem | perDay / divisor / unit | marcoPerDay / marcoUnit / marcoLabel | price shown | done |
 |---|---|---|---|---|---|---|
-| reads 20 pages a day / scrolls 2 hours a day | phone | book | 20 / 300 / books | 2 / hours / Scrolled | 20 pages | |
+| reads 20 pages a day / scrolls 2 hours a day | phone | book | 20 / 300 / books | 2 / hours / Scrolled | 20 pages | 003-reading |
 | 15 min of a language a day / 15 min of memes | phone | bubble | 0.25 / 1 / hours of practice | 0.25 / hours / Memes watched | 15 min | |
 | 30 push-ups a day / 0 push-ups | gaming | dumbbell | 30 / 1 / push-ups | 1 / hours / Gaming | 30 reps | |
 | walks 30 min a day / drives everywhere | car | sneakers | 2.5 / 1 / km walked | 2.5 / km / Driven | 30 min | |

@@ -51,7 +51,7 @@ Episode id = next number (3 digits) + short slug, e.g. `002-takeout`.
 
 ## 2. Write `episodes/<id>.json`
 - **count** episodes: copy `episodes/_example-count.json` (mode "count", perDay/divisor/unit, marcoPerDay/marcoUnit/
-  marcoLabel, lucaItem, jarLabel, footnote, salary "Same 24 hours"). Adapt every line to the topic, keep the same
+  marcoLabel, marcoPrice — what Marco 'spends' in the shop scene, e.g. "2 hours" —, lucaItem, jarLabel, footnote, salary "Same 24 hours"). Adapt every line to the topic, keep the same
   structure and placeholders (`{Y10} {Y20} {Y30} {PAID} {PRICE}`); `l4` must say what Luca does instead; no
   "Not financial advice" line (the `footnote` explains the arithmetic instead).
 - **money** episodes: follow the rest of this section.
