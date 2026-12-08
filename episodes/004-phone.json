@@ -1,0 +1,39 @@
+{
+  "id": "004-phone",
+  "topic": "a new phone every year instead of every 3",
+  "item": "phone",
+  "monthly": 70,
+  "price": "$70",
+  "salary": "$3,000/month",
+  "keywords": [
+    "phone",
+    "drawer"
+  ],
+  "shop": {
+    "title": "NEW DROP",
+    "items": [
+      "Pro Max",
+      "Ultra",
+      "Fold"
+    ],
+    "wall": [
+      "#1E2238",
+      "#3E4C8F",
+      "#8FA6E8"
+    ]
+  },
+  "lines": {
+    "l1": "Luca and Marco. Same age. Same salary.",
+    "l2": "But only one will end up with {Y30} more.",
+    "l3": "Every year, Marco upgrades his phone. {PRICE} a month.",
+    "l4": "Luca? He invests that money instead.",
+    "l5": "Ten years later, Luca has {Y10}. Marco? Ten phones in a drawer.",
+    "l6": "Twenty years: {Y20}.",
+    "m1": "But the camera is better!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. And he only put in {PAID}.",
+    "l9": "Same salary. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "A new phone every year vs keeping it 3 years. 30 years later the gap is {Y30}. 📱➡️📈\n\nWho are you: Luca or Marco? 👇\n\nHypothetical example: {MONTHLY}/month invested at 7% a year for 30 years. Not financial advice.",
+  "hashtags": "#personalfinance #investing #compoundinterest #moneytips #iphone #techtok #savingmoney #animation"
+}

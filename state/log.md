@@ -6,3 +6,5 @@
 | 2026-12-03 | wyr-001-superpowers | Superpowers | 2026-12-03 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/wyr-001-superpowers.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=8747938302857989940 |
 | 2026-12-04 | 003-reading | 730 books | 2026-12-04 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/003-reading.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=8833123879954761241 |
 | 2026-12-08 | wyr-002-money | Money | 2026-12-08 18:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/wyr-002-money.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-9105290907008415905 |
+| 2026-12-09 | 004-phone | $85,000 | 2026-12-09 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/004-phone.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-2523520443192686154 |
+| 2026-12-10 | wyr-003-food | Food | 2026-12-10 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/wyr-003-food.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-7643267630761226545 |

@@ -23,7 +23,14 @@ episodes; never two `money` episodes in a row). Viral checklist, check every ite
   If its `networksData` has no Instagram account, STOP: report "Instagram is not connected to Metricool" and do nothing else.
 - ElevenLabs and Netlify credentials are injected by the environment proxy; never ask for keys.
 
-- Check `state/log.md`: if a Reel is already logged for today's date, STOP and report that today's post exists.
+- **THE BUFFER (most important, it keeps the channel automatic even when a run is late or skipped):**
+  Metricool must always hold a scheduled Reel for **today, tomorrow and the day after** (Europe/Rome).
+  Read the `date` column of `state/log.md`. For each of those 3 dates that has no row, in date order, make one
+  episode (steps below; the format rotation looks at the row of the previous date) and schedule it on THAT date at
+  that day's best hour (`getBestTimeToPostByNetwork` for that date; for today, the best hour at least 45 minutes
+  from now). Log each one with its own date. If all 3 dates already have a row, report "buffer full" and stop.
+  Never backfill dates that are already past. Before scheduling, `getScheduledPosts` for that date: if an
+  Instagram Reel of ours is already there (e.g. a lost tool answer), log it instead of creating a duplicate.
 
 ## FORMATS (the owner wants general viral themes too, not only Luca vs Marco)
 The channel rotates two formats. Look at the last entry in `state/log.md`:
@@ -94,7 +101,7 @@ tools/make_reel.sh episodes/<id>.json      # ~6-8 min: run it in the background 
    If it answers that the media URL is not public, run `python3 tools/publish_netlify.py out/<id>.mp4 reels/<id>.mp4`
    again (it switches the site's login protection off) and retry once.
 
-## 5. Record and push
+## 5. Record and push (after EACH episode, so a restart never loses work)
 - Mark the topic done in `episodes/TOPICS.md` (put the id in the `done` column).
 - Append a line to `state/log.md`: date, id, Y30, scheduled time, REEL_URL, plannerUrl.
 - Commit `episodes/`, `state/` (not `out/`, not `assets/vo/`) with a short message and push to `main`.

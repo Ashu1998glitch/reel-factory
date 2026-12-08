@@ -12,7 +12,7 @@ coffee, takeout, pizza, phone, sneakers, drink, subscription, gaming, clothes, b
 |---|---|---|---|---|
 | coffee out every morning | coffee | 150 | $5 | 001-coffee |
 | food delivery 3x a week | takeout | 300 | $25 | 002-takeout |
-| a new phone every year instead of every 3 | phone | 70 | $70 | |
+| a new phone every year instead of every 3 | phone | 70 | $70 | 004-phone |
 | five streaming subscriptions | subscription | 60 | $60 | |
 | lunch out every workday | burger | 220 | $11 | |
 | a new pair of sneakers every month | sneakers | 120 | $120 | |
