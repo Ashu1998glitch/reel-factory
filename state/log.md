@@ -9,3 +9,4 @@
 | 2026-12-09 | 004-phone | $85,000 | 2026-12-09 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/004-phone.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-2523520443192686154 |
 | 2026-12-10 | wyr-003-food | Food | 2026-12-10 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/wyr-003-food.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-7643267630761226545 |
 | 2026-12-11 | 005-spanish | 2,738 hours | 2026-12-11 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/005-spanish.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-6528227723681183982 |
+| 2026-12-12 | chat-001-subscriptions | Subscriptions · H6 | 2026-12-12 10:00 | https://drive.google.com/file/d/1HiGvP6HV-AkwHueRtxTT63ueTrUl2Bg_/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-6793915597004979088 |
