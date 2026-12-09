@@ -32,11 +32,34 @@ episodes; never two `money` episodes in a row). Viral checklist, check every ite
   Never backfill dates that are already past. Before scheduling, `getScheduledPosts` for that date: if an
   Instagram Reel of ours is already there (e.g. a lost tool answer), log it instead of creating a duplicate.
 
-## FORMATS (the owner wants general viral themes too, not only Luca vs Marco)
-The channel rotates two formats. Look at the last entry in `state/log.md`:
-- if the last one was a **Luca vs Marco** episode → today make a **Would You Rather?** episode (section W below);
-- otherwise → today make a **Luca vs Marco** episode (steps 1–3 below).
-Both are published the same way (steps 4–6).
+## FORMATS (the owner wants variety: different structures AND different hooks, like real creators)
+The channel rotates THREE formats. Look at the format of the row for the previous date in `state/log.md`
+(id prefix: digits = Luca vs Marco, `wyr-` = Would You Rather, `chat-` = Chat Story):
+- Luca vs Marco → next is **Would You Rather?** (section W)
+- Would You Rather? → next is **Chat Story** (section C)
+- Chat Story → next is **Luca vs Marco** (steps 1–3)
+All are published the same way (steps 4–6).
+
+### HOOK BANK — never use the same hook pattern two days in a row (write the pattern in the log's Y30/theme column, e.g. "Food · H3")
+The hook must work on mute: it is visible text in the first frame and, where there is a voice, said in the first 2 s.
+- H1 Contrast: "Same age. Same salary. Only one…" (Luca vs Marco default)
+- H2 Question: "Would you trade {PRICE} a day for {Y30}?" / "Be honest…"
+- H3 POV: "POV: you're the friend who…"
+- H4 Cold open: start from the ending ("This is Marco at 55. Here's how it happened.")
+- H5 Curiosity gap: "Nobody talks about this…" / "Wait for the last one"
+- H6 Callout: "Tag the friend who…" / "If this is you, we need to talk"
+- H7 Shock number: the big number alone, huge, first word.
+For Luca vs Marco, express the hook through `l1`/`l2` (keep the placeholders; l2 must still contain {Y30}).
+For Would You Rather, through `intro` (e.g. "Only 1% pick B on round 3. Ready?") — keep it true: no fake statistics,
+so prefer H2/H5/H6 there. For Chat Story, through `hook`.
+
+### C. Chat Story (general relatable humour, ~20 s, no voice)
+1. Read `formats/chat/IDEAS.md`, take the first idea not done (or write new ideas in the same spirit). Id = `chat-NNN-<slug>`.
+2. Write `formats/chat/episodes/<id>.json` like `chat-001-subscriptions.json`, following the rules in IDEAS.md.
+3. Render: `formats/chat/tools/make_chat.sh formats/chat/episodes/<id>.json` (background, ~4 min), then look at stills
+   (`cd formats/chat && node engine/render.js stills 0 @twist+0.6 @end+1`). It prints `REEL_URL=...`.
+4. Publish with `videoCoverMilliseconds: 300` (the hook frame); caption = hook line + call to tag/comment + hashtags
+   (#relatable #funny #textstory + topic tags). Mark the idea done in IDEAS.md; log it.
 
 ### W. Would You Rather? (general themes)
 1. Read `formats/wyr/THEMES.md`, take the first theme not done. Id = `wyr-NNN-<slug>` (next number).
