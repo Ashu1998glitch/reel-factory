@@ -344,7 +344,8 @@
       item(ctx, t, EP.item, 0, 0, 1, 380 + i * 10, false);
       ctx.restore();
     }
-    pill(ctx, 760, 1080, (S.COUNT ? EP.marcoLabel : 'Spent') + ': ' + marcoAmount(S.paid(Math.min(yrs, 20))), { size: 48, bg: '#5A1E1E', fg: '#FFD0C8' });
+    const spentTxt = (S.COUNT ? EP.marcoLabel : 'Spent') + ': ' + marcoAmount(S.paid(Math.min(yrs, 20)));
+    pill(ctx, 1040 - Math.min(600, G.measure(ctx, spentTxt, 48, FONT, 800) + 43) / 2, 1080, spentTxt, { size: fitSize(ctx, spentTxt, 48, 560, FONT, 800), bg: '#5A1E1E', fg: '#FFD0C8' });
     G.decor(() => pill(ctx, 270, 1080, 'MARCO', { size: 40, bg: MARCO.body }));
     if (laughing) G.bubble(ctx, EP.lines.m1, 470, 1250, 330, 1180, t, ev.laugh, ev.breath - 0.2, { size: 50 });
     ctx.restore();

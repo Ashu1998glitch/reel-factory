@@ -1,0 +1,49 @@
+{
+  "id": "005-spanish",
+  "topic": "15 min of a language a day / 15 min of memes",
+  "mode": "count",
+  "item": "phone",
+  "lucaItem": "bubble",
+  "jarLabel": "SPANISH",
+  "perDay": 0.25,
+  "divisor": 1,
+  "unit": "hours",
+  "marcoPerDay": 0.25,
+  "marcoUnit": "hours",
+  "marcoLabel": "Memes watched",
+  "price": "15 minutes",
+  "salary": "Same 24 hours",
+  "keywords": [
+    "spanish",
+    "memes"
+  ],
+  "footnote": "Illustrative: 15 minutes a day, every day.",
+  "shop": {
+    "title": "FEED",
+    "items": [
+      "Memes",
+      "Cats",
+      "Fails"
+    ],
+    "wall": [
+      "#2A1E48",
+      "#5B3F8F",
+      "#C46A8A"
+    ]
+  },
+  "lines": {
+    "l1": "Luca and Marco. Same age. Same 24 hours.",
+    "l2": "Only one will have {Y30} of Spanish.",
+    "l3": "Every night, Marco watches memes for fifteen minutes.",
+    "l4": "Luca? He studies Spanish instead.",
+    "l5": "Ten years later, Luca has {Y10}. Marco? He can say taco.",
+    "l6": "Year twenty: {Y20}.",
+    "m1": "Bro, memes are a language too!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30} of Spanish. Marco? {PAID} of memes.",
+    "l9": "Same 24 hours. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "15 minutes of Spanish vs 15 minutes of memes, every day. 30 years later: {Y30} vs {PAID} of memes. 🇪🇸📱\n\nSame 24 hours. Who are you: Luca or Marco? 👇\n\nIllustrative: 15 minutes a day, every day.",
+  "hashtags": "#languagelearning #spanish #habits #selfimprovement #learnspanish #productivity #motivation #animation",
+  "marcoPrice": "15 min"
+}
