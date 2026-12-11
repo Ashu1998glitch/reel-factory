@@ -14,7 +14,7 @@ coffee, takeout, pizza, phone, sneakers, drink, subscription, gaming, clothes, b
 | food delivery 3x a week | takeout | 300 | $25 | 002-takeout |
 | a new phone every year instead of every 3 | phone | 70 | $70 | 004-phone |
 | five streaming subscriptions | subscription | 60 | $60 | |
-| lunch out every workday | burger | 220 | $11 | |
+| lunch out every workday | burger | 220 | $11 | 006-lunch |
 | a new pair of sneakers every month | sneakers | 120 | $120 | |
 | weekend bar nights | drink | 200 | $50 | |
 | car upgrade: $400 more per month on the payment | car | 400 | $400 | |

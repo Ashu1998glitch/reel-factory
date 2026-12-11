@@ -10,3 +10,4 @@
 | 2026-12-10 | wyr-003-food | Food | 2026-12-10 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/wyr-003-food.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-7643267630761226545 |
 | 2026-12-11 | 005-spanish | 2,738 hours | 2026-12-11 10:00 | https://lucavsmarco-reels-e6e0ac.netlify.app/reels/005-spanish.mp4 | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-6528227723681183982 |
 | 2026-12-12 | chat-001-subscriptions | Subscriptions · H6 | 2026-12-12 10:00 | https://drive.google.com/file/d/1HiGvP6HV-AkwHueRtxTT63ueTrUl2Bg_/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=-6793915597004979088 |
+| 2026-12-13 | 006-lunch | $268,000 · H2 | 2026-12-13 10:00 | https://drive.google.com/file/d/1Zju32HXlFVglQUQD8fU-I897ljpSPNpT/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=7725980238344505547 |
