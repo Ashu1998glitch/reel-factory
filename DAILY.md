@@ -113,7 +113,8 @@ tools/make_reel.sh episodes/<id>.json      # ~6-8 min: run it in the background 
 
 ## 3b. Put the video online (Google Drive — Netlify's free credits are used up)
 The make_*.sh scripts still try Netlify; if that fails (credits), use Google Drive instead:
-1. `sha256sum <the .mp4>`; then Google Drive `create_file` with `title` "<id>.mp4", `parentId`
+0. The connector only takes files up to ~7 MB: run `tools/compress_for_drive.sh <the .mp4>` (makes <name>.drive.mp4).
+1. `sha256sum <the .drive.mp4>`; then Google Drive `create_file` with `title` "<id>.mp4", `parentId`
    "12DcoQuUjvLMoKHNIeZXrkJwvt4AvPiTc" (folder "Reels — Luca vs Marco", shared "anyone with the link" by the owner),
    `contentMimeType` "video/mp4", `disableConversionToGoogleType` true and
    `base64Content` "sha256:<hex>:<absolute path of the .mp4>" (a file reference, never paste base64).

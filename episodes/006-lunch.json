@@ -1,0 +1,39 @@
+{
+  "id": "006-lunch",
+  "topic": "lunch out every workday",
+  "item": "burger",
+  "monthly": 220,
+  "price": "$11",
+  "salary": "$3,000/month",
+  "keywords": [
+    "lunch",
+    "burger"
+  ],
+  "shop": {
+    "title": "LUNCH DEAL",
+    "items": [
+      "Burger",
+      "Fries",
+      "Soda"
+    ],
+    "wall": [
+      "#5A1E1E",
+      "#C4553A",
+      "#F2B84B"
+    ]
+  },
+  "lines": {
+    "l1": "Be honest. Do you buy lunch every workday?",
+    "l2": "Because that habit could be worth {Y30}.",
+    "l3": "Every workday, Marco buys lunch. {PRICE} a pop.",
+    "l4": "Luca? He packs lunch and invests the rest.",
+    "l5": "Ten years later, Luca has {Y10}. Marco? He knows every burger place in town.",
+    "l6": "Twenty years: {Y20}.",
+    "m1": "A man's gotta eat, bro!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. And he only put in {PAID}.",
+    "l9": "Same salary. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "Be honest: do you buy lunch every workday? Over 30 years that habit could be worth {Y30}. 🍔➡️📈\n\nWho are you: Luca or Marco? 👇\n\nHypothetical example: {MONTHLY}/month invested at 7% a year for 30 years. Not financial advice.",
+  "hashtags": "#personalfinance #investing #moneytips #mealprep #lunch #compoundinterest #savingmoney #animation"
+}
