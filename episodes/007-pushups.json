@@ -1,0 +1,49 @@
+{
+  "id": "007-pushups",
+  "topic": "30 push-ups a day / 0 push-ups",
+  "mode": "count",
+  "item": "gaming",
+  "lucaItem": "dumbbell",
+  "jarLabel": "PUSH-UPS",
+  "perDay": 30,
+  "divisor": 1,
+  "unit": "push-ups",
+  "marcoPerDay": 1,
+  "marcoUnit": "hours",
+  "marcoLabel": "Gaming",
+  "price": "30 push-ups",
+  "salary": "Same 24 hours",
+  "keywords": [
+    "push-ups",
+    "gaming"
+  ],
+  "footnote": "Illustrative: 30 push-ups a day, every day.",
+  "shop": {
+    "title": "TONIGHT",
+    "items": [
+      "Ranked",
+      "Co-op",
+      "One more"
+    ],
+    "wall": [
+      "#14203A",
+      "#2D3E73",
+      "#5B6FB0"
+    ]
+  },
+  "lines": {
+    "l1": "{Y30}. That's not a typo.",
+    "l2": "Only one of these two will do {Y30}.",
+    "l3": "Every night, Marco plays one more game.",
+    "l4": "Luca? He does thirty push-ups instead.",
+    "l5": "Ten years later, Luca has done {Y10}. Marco? He's diamond rank.",
+    "l6": "Year twenty: {Y20}.",
+    "m1": "Bro, my thumbs are ripped!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. Marco? {PAID} of gaming.",
+    "l9": "Same 24 hours. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "30 push-ups a day vs one more game. 30 years later: {Y30} vs {PAID} of gaming. 💪🎮\n\nSame 24 hours. Who are you: Luca or Marco? 👇\n\nIllustrative: 30 push-ups a day, every day.",
+  "hashtags": "#fitness #pushups #habits #gaming #discipline #selfimprovement #motivation #animation",
+  "marcoPrice": "1 hour"
+}
