@@ -232,10 +232,11 @@
   }
   function hook(ctx, t) {
     // the hook is on screen from the very first frame (Reels autoplay muted)
-    const lines = wrap(ctx, EP.hook, 70, 860);
+    let hs = 70, lines = wrap(ctx, EP.hook, hs, 860);
+    while (lines.length > 2 && hs > 40) { hs -= 4; lines = wrap(ctx, EP.hook, hs, 860); } // never cut the hook
     const u = ease.outBack(clamp(t / 0.25), 2);
     ctx.save(); ctx.translate(CAP_X, 300); ctx.scale(0.85 + 0.15 * u, 0.85 + 0.15 * u);
-    lines.slice(0, 2).forEach((l, i) => G.text(ctx, l, 0, i * 80 - (lines.length > 1 ? 40 : 0) + 24, { size: 70, fam: FONT, weight: 800, color: i === lines.length - 1 ? '#FFD45A' : '#FFFFFF', align: 'center', stroke: '#111', strokeW: 14, boil: 0.2 }));
+    lines.forEach((l, i) => G.text(ctx, l, 0, i * hs * 1.15 - (lines.length > 1 ? hs * 0.57 : 0) + 24, { size: hs, fam: FONT, weight: 800, color: i === lines.length - 1 ? '#FFD45A' : '#FFFFFF', align: 'center', stroke: '#111', strokeW: 14, boil: 0.2 }));
     ctx.restore();
   }
   function chatPanel(ctx, t) {
