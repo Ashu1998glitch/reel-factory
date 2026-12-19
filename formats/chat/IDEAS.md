@@ -10,7 +10,7 @@ only money. Never real people, brands, politics, religion, insults or anything s
 | idea (setup → twist) | done |
 |---|---|
 | cancels all subscriptions → buys a console with the money he's GOING to save | chat-001-subscriptions |
-| "I'm starting the gym tomorrow" → it's been "tomorrow" since January | |
+| "I'm starting the gym tomorrow" → it's been "tomorrow" since January | chat-002-gym |
 | asks Luca to proofread his CV → he listed "professional napper" as a skill | |
 | brags about waking up at 5am → he hasn't slept yet | |
 | "I'm on a diet" → describes his "healthy" lunch: pizza with rucola | |

@@ -12,7 +12,7 @@ Take the first theme without an id in `done`. Each episode = 3 dilemmas on the t
 | Superpowers | wyr-001-superpowers |
 | Money | wyr-002-money |
 | Food | wyr-003-food |
-| Travel | |
+| Travel | wyr-004-travel |
 | Time travel | |
 | Work & school | |
 | Phones & internet | |
