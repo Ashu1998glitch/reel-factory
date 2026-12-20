@@ -14,3 +14,4 @@
 | 2026-12-19 | chat-002-gym | Gym · H3 | 2026-12-19 18:53 | https://drive.google.com/file/d/1NIID1TXknmncsKQiNraKwCQ6fS0eOH2Z/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=3600829586097783629 |
 | 2026-12-20 | 007-pushups | 328,500 push-ups · H7 | 2026-12-20 10:00 | https://drive.google.com/file/d/1QVouHJpG5Mv-fXmCqeJzRr26jwJaQLeC/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=4565591732174078494 |
 | 2026-12-21 | wyr-004-travel | Travel · H5 | 2026-12-21 10:00 | https://drive.google.com/file/d/1yv7WxhRGLsuQu-gXqUl3UO_z0lyPj16j/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=372525215177654776 |
+| 2026-12-22 | chat-003-cv | CV · H6 | 2026-12-22 10:00 | https://drive.google.com/file/d/1C2tLj6A80NxTtaWjjkGtb_HDLVrzKxR3/view | https://app.metricool.com/planner/calendar?blogId=8509670&openWithPostUuid=5651375038118972657 |
