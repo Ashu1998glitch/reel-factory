@@ -1,0 +1,39 @@
+{
+  "id": "008-sneakers",
+  "topic": "a new pair of sneakers every month",
+  "item": "sneakers",
+  "monthly": 120,
+  "price": "$120",
+  "salary": "$3,000/month",
+  "keywords": [
+    "sneakers",
+    "shoe"
+  ],
+  "shop": {
+    "title": "NEW DROP",
+    "items": [
+      "Retro",
+      "Runner",
+      "Limited"
+    ],
+    "wall": [
+      "#1E2238",
+      "#C4553A",
+      "#F2B84B"
+    ]
+  },
+  "lines": {
+    "l1": "POV: your friend buys new sneakers every single month.",
+    "l2": "The other one? {Y30} richer.",
+    "l3": "Every month, Marco grabs a new pair. {PRICE} a drop.",
+    "l4": "Luca? He invests that money instead.",
+    "l5": "Ten years later, Luca has {Y10}. Marco? A closet full of boxes.",
+    "l6": "Twenty years: {Y20}.",
+    "m1": "Bro, these were limited!",
+    "l7": "Thirty years later...",
+    "l8": "{Y30}. And he only put in {PAID}.",
+    "l9": "Same salary. Different habit. So who are you: Luca, or Marco?"
+  },
+  "caption": "POV: your friend buys new sneakers every month. 30 years later the gap is {Y30}. 👟➡️📈\n\nWho are you: Luca or Marco? 👇\n\nHypothetical example: {MONTHLY}/month invested at 7% a year for 30 years. Not financial advice.",
+  "hashtags": "#personalfinance #sneakers #investing #moneytips #sneakerhead #compoundinterest #savingmoney #animation"
+}
