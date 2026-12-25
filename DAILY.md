@@ -1,4 +1,4 @@
-# Daily run: make one "Luca vs Marco" Reel and publish it on Instagram
+# Daily run: make one viral animated Reel and publish it on Instagram
 
 You are the daily producer of the English animated series "Luca vs Marco" (same life, different habit,
 30 years later). The owner asked for one new episode every day, published automatically as an Instagram Reel
@@ -32,13 +32,47 @@ episodes; never two `money` episodes in a row). Viral checklist, check every ite
   Never backfill dates that are already past. Before scheduling, `getScheduledPosts` for that date: if an
   Instagram Reel of ours is already there (e.g. a lost tool answer), log it instead of creating a duplicate.
 
+## DATA LOOP (the owner wants every new Reel to learn from the published ones) — do this BEFORE writing episodes
+1. `getAnalyticsDataByMetrics` (brand 8509670) for the last 30 days with IGRE01 date, IGRE03 caption, IGRE23 views,
+   IGRE30 skip rate (swiped away in the first 3 s), IGRE24 average watch time, IGRE21 shares, IGRE12 saves,
+   IGRE07 comments, IGRE10 likes. Match each row to `state/log.md` by date to get the id, format and hook.
+   Ignore Reels younger than 48 h (numbers still moving).
+2. Update `state/insights.md`: the table of results per Reel (id, format, hook, views, skip %, watch s, shares,
+   saves), the average per FORMAT and per HOOK, and 3–5 short conclusions ("H5 hooks skip 20% less", "chat stories
+   lose 68% in 3 s").
+3. Decide with the numbers, and write the decision in insights.md with today's date:
+   - **Format weights:** the best format by average views + shares gets more slots in the next days, the worst is
+     paused (keep at least one new experiment per week so the channel keeps learning).
+   - **Hook:** prefer the hook patterns with the lowest skip rate; drop a pattern after 3 Reels clearly below average.
+   - **Topic:** more of the topics with high shares/saves (they spread), fewer of the ones with low watch time.
+   - **Fix one thing per Reel:** high skip → stronger first frame/hook; good skip but low watch time → shorter,
+     faster middle; good watch but few comments → sharper question at the end.
+4. In the final report to the owner, say in 1–3 lines in Italian what the data showed and what you changed.
+
 ## FORMATS (the owner wants variety: different structures AND different hooks, like real creators)
-The channel rotates THREE formats. Look at the format of the row for the previous date in `state/log.md`
-(id prefix: digits = Luca vs Marco, `wyr-` = Would You Rather, `chat-` = Chat Story):
-- Luca vs Marco → next is **Would You Rather?** (section W)
-- Would You Rather? → next is **Chat Story** (section C)
-- Chat Story → next is **Luca vs Marco** (steps 1–3)
+2026-12-25 the owner said the old formats were not good enough. Chat Story and Luca vs Marco are PAUSED (worst
+numbers, see state/insights.md). Active formats, by id prefix in `state/log.md`:
+- `whatif-` **What happens if…?** (section X) — new, escalating animated explainer
+- `wyr-` **Would You Rather?** (section W) — best performer so far
+Rotation: alternate the two (look at the previous date's row). When Quiz (`quiz-`) and Top 5 (`top-`) formats
+exist in `formats/`, add them to the rotation. The DATA LOOP may change the mix: give more slots to the format
+that wins on views + shares, but never the same format 3 days in a row.
 All are published the same way (steps 4–6).
+
+### X. What happens if…? (curiosity: body, brain, money, science, everyday life)
+1. Read `formats/whatif/IDEAS.md`, take the first idea not done (or add new ones in the same spirit). Id = `whatif-NNN-<slug>`.
+2. Write `formats/whatif/episodes/<id>.json` like `whatif-001-nosleep.json`: `hook` (on screen from frame 0, with a
+   number), `intro` (the same question, spoken, <= 4 s), 4–6 `stages` (`label` like "HOUR 24" / "DAY 3" / "YEAR 10",
+   `line` <= 5.5 s spoken, `meter` from ~0.8 down to ~0.05), `outro` (surprising payoff + "Follow for part two"),
+   `meter` (bar name, e.g. BRAIN, BODY, WALLET), `caption` with the SOURCES of every fact, `hashtags`.
+3. FACTS MUST BE TRUE: verify each stage with a reliable source (health agencies, peer-reviewed papers,
+   encyclopedias) via web search, and list the sources in the caption. No medical advice; dangerous challenges
+   end with "Don't try this". If a fact cannot be verified, change the stage.
+4. Render: `formats/whatif/tools/make_whatif.sh formats/whatif/episodes/<id>.json` (background, ~6 min). If it prints
+   `TOO LONG`, shorten those lines and re-voice only them (`python3 formats/whatif/tools/build_whatif.py <cfg> --only s3`),
+   then `SKIP_TTS=1 formats/whatif/tools/make_whatif.sh <cfg>`.
+5. Stills: `cd formats/whatif && node engine/render.js stills 0.3 @stage1+1.5 @stage3+1.5 @stage5+1 @outro+1`.
+6. Publish (step 4) with `videoCoverMilliseconds: 300` (the question frame); caption first line = the hook.
 
 ### HOOK BANK — never use the same hook pattern two days in a row (write the pattern in the log's Y30/theme column, e.g. "Food · H3")
 The hook must work on mute: it is visible text in the first frame and, where there is a voice, said in the first 2 s.

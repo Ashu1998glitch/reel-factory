@@ -1,0 +1,16 @@
+{
+  "id": "whatif-001-nosleep",
+  "hook": "What happens if you don't sleep for 11 days?",
+  "meter": "BRAIN",
+  "intro": "What happens if you don't sleep for eleven days?",
+  "stages": [
+    { "label": "HOUR 18", "line": "Hour eighteen. Your brain works like it's had a couple of drinks.", "meter": 0.78 },
+    { "label": "HOUR 24", "line": "Hour twenty-four. Your reactions are as slow as a drunk driver's.", "meter": 0.58 },
+    { "label": "HOUR 48", "line": "Hour forty-eight. Your brain starts switching off for seconds at a time.", "meter": 0.4 },
+    { "label": "DAY 3", "line": "Day three. You start seeing things that aren't there.", "meter": 0.22 },
+    { "label": "DAY 11", "line": "Day eleven. In 1964, a seventeen-year-old actually did this.", "meter": 0.06 }
+  ],
+  "outro": "Then he slept for fourteen hours, and recovered. Don't try it. Follow for part two.",
+  "caption": "What happens if you don't sleep for 11 days? 😵 Day 3 is terrifying.\n\nWhat's the longest you've stayed awake? 👇\n\nSources: CDC (drowsy driving: 18h ≈ 0.05% BAC, 24h ≈ 0.10%); Waters et al. 2018, Frontiers in Psychiatry (hallucinations after ~72h); Randy Gardner's 264-hour record, 1964. Don't try this.",
+  "hashtags": "#whathappensif #sleep #didyouknow #science #facts #brain #health #animation"
+}
