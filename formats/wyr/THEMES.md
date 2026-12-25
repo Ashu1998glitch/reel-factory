@@ -19,7 +19,7 @@ Take the first theme without an id in `done`. Each episode = 3 dilemmas on the t
 | Animals | |
 | Fame | |
 | Sleep | |
-| Holidays | |
+| Holidays | wyr-005-holidays |
 | Movies & games | |
 | Future tech | |
 | Friends | |
