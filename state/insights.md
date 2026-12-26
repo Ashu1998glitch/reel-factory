@@ -35,4 +35,4 @@
 - 2026-12-26: the 12/25 WYR holidays Reel FAILED at publish time: Metricool "You have reached your Metricool account
   limit" (plan limit). Posts scheduled after it will fail the same way until the owner upgrades Metricool or another
   publishing route is connected (Windsor.ai has only TikTok connected, no Instagram). wyr-006-timetravel is rendered
-  and on Drive (1erUJuhyqNL7VhJ1aYZnOZy7naSYbDAkC) but NOT scheduled, waiting for the owner.
+  and on Drive (1erUJuhyqNL7VhJ1aYZnOZy7naSYbDAkC) — owner upgraded Metricool the same day; failed posts rescheduled (holidays 12/26 17:30, sneakers 12/29), timetravel 12/28.
