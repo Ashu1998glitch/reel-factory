@@ -32,3 +32,7 @@
 - 2026-12-25: owner asked for new formats. Chat Story paused, LvM retired as a regular format. New mix built:
   "What happens if…?" (escalating explainer), Quiz with countdown, Top 5 countdown; WYR stays (best performer).
   Next runs measure the new formats against WYR and shift slots to the winners.
+- 2026-12-26: the 12/25 WYR holidays Reel FAILED at publish time: Metricool "You have reached your Metricool account
+  limit" (plan limit). Posts scheduled after it will fail the same way until the owner upgrades Metricool or another
+  publishing route is connected (Windsor.ai has only TikTok connected, no Instagram). wyr-006-timetravel is rendered
+  and on Drive (1erUJuhyqNL7VhJ1aYZnOZy7naSYbDAkC) but NOT scheduled, waiting for the owner.

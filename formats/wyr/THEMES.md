@@ -13,7 +13,7 @@ Take the first theme without an id in `done`. Each episode = 3 dilemmas on the t
 | Money | wyr-002-money |
 | Food | wyr-003-food |
 | Travel | wyr-004-travel |
-| Time travel | |
+| Time travel | wyr-006-timetravel |
 | Work & school | |
 | Phones & internet | |
 | Animals | |
